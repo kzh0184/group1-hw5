@@ -20,23 +20,23 @@ void aaron_shoots_using_strategy_one(bool& bob_is_alive,   bool& charlie_is_aliv
 
 	/// aims at whoever is left, prefers bob if both up
 	if (bob_is_alive){
-		if(!mute_the_shooting_messages) cout << "aaron shooting bob\n";
+		if(!mute_the_shooting_messages) cout << "Aaron is shooting at Bob\n";
 		if (did_the_shot_hit_its_target(aaron_hit_chance_in_percent)){
 			bob_is_alive = false;
-			if(!mute_the_shooting_messages) cout << "bob down\n";
+			if(!mute_the_shooting_messages) cout << "Bob is dead.\n";
 		}
 		else {
-			if(!mute_the_shooting_messages) cout << "miss\n";
+			if(!mute_the_shooting_messages) cout << "Aaron misses.\n";
 		}
 	}
 	else {
-		if(!mute_the_shooting_messages) cout << "aaron shooting charlie\n";
+		if(!mute_the_shooting_messages) cout << "Aaron is shooting at Charlie\n";
 		if (did_the_shot_hit_its_target(aaron_hit_chance_in_percent)){
 			charlie_is_alive = false;
-			if(!mute_the_shooting_messages) cout << "charlie down\n";
+			if(!mute_the_shooting_messages) cout << "Charlie is dead.\n";
 		}
 		else {
-			if(!mute_the_shooting_messages) cout << "miss\n";
+			if(!mute_the_shooting_messages) cout << "Aaron misses.\n";
 		}
 	}
 }
@@ -45,23 +45,23 @@ void bob_shoots_at_best_target(bool& aaron_is_alive, bool& charlie_is_alive){
 	assert(aaron_is_alive || charlie_is_alive);
 
 	if (charlie_is_alive){
-		if(!mute_the_shooting_messages) cout << "bob shooting charlie\n";
+		if(!mute_the_shooting_messages) cout << "Bob is shooting at Charlie\n";
 		if (did_the_shot_hit_its_target(bob_hit_chance_in_percent)){
 			charlie_is_alive = false;
-			if(!mute_the_shooting_messages) cout << "charlie down\n";
+			if(!mute_the_shooting_messages) cout << "Charlie is dead.\n";
 		}
 		else {
-			if(!mute_the_shooting_messages) cout << "miss\n";
+			if(!mute_the_shooting_messages) cout << "Bob misses.\n";
 		}
 	}
 	else {
-		if(!mute_the_shooting_messages) cout << "bob shooting aaron\n";
+		if(!mute_the_shooting_messages) cout << "Bob is shooting at Aaron\n";
 		if (did_the_shot_hit_its_target(bob_hit_chance_in_percent)){
 			aaron_is_alive = false;
-			if(!mute_the_shooting_messages) cout << "aaron down\n";
+			if(!mute_the_shooting_messages) cout << "Aaron is dead.\n";
 		}
 		else {
-			if(!mute_the_shooting_messages) cout << "miss\n";
+			if(!mute_the_shooting_messages) cout << "Bob misses.\n";
 		}
 	}
 }
@@ -70,17 +70,17 @@ void charlie_shoots_at_best_target( bool& aaron_is_alive,bool& bob_is_alive ){
 	assert(aaron_is_alive || bob_is_alive);
 
 	if (bob_is_alive){
-		if(!mute_the_shooting_messages) cout << "charlie shooting bob\n";
+		if(!mute_the_shooting_messages) cout << "Charlie is shooting at Bob\n";
 		if (did_the_shot_hit_its_target(charlie_hit_chance_in_percent)){
 			bob_is_alive = false;
-			if(!mute_the_shooting_messages) cout << "bob down\n";
+			if(!mute_the_shooting_messages) cout << "Bob is dead.\n";
 		}
 	}
 	else {
-		if(!mute_the_shooting_messages) cout << "charlie shooting aaron\n";
+		if(!mute_the_shooting_messages) cout << "Charlie is shooting at Aaron\n";
 		if (did_the_shot_hit_its_target(charlie_hit_chance_in_percent)){
 			aaron_is_alive = false;
-			if(!mute_the_shooting_messages) cout << "aaron down\n";
+			if(!mute_the_shooting_messages) cout << "Aaron is dead.\n";
 		}
 	}
 }
@@ -91,8 +91,8 @@ void aaron_shoots_using_strategy_two(bool& bob_is_alive, bool&  charlie_is_alive
 
 	if (bob_is_alive && charlie_is_alive){
 		if(!mute_the_shooting_messages){
-			cout << "aaron skips on purpose\n";
-			cout << "bob and charlie still alive\n";
+			cout << "Aaron intentionally misses his first shot\n";
+			cout << "Both Bob and Charlie are alive.\n";
 		}
 	}
 	else {
@@ -102,90 +102,90 @@ void aaron_shoots_using_strategy_two(bool& bob_is_alive, bool&  charlie_is_alive
 
 /// test drivers
 void test_at_least_two_people_are_still_alive(void){
-	cout << "test 1 - at_least_two_alive\n";
+	cout << "Unit Testing 1: Function - at_least_two_alive()\n";
 
-	cout << "c1 both+charlie alive\n";
-	assert(at_least_two_people_are_still_alive(true, true, true));
-	cout << "ok\n";
+	cout << "Case 1: Aaron alive, Bob alive, Charlie alive\n";
+	assert(true == at_least_two_people_are_still_alive(true, true, true));
+	cout << "Case passed ...\n";
 
-	cout << "c2 aaron dead\n";
-	assert(at_least_two_people_are_still_alive(false, true, true));
-	cout << "ok\n";
+	cout << "Case 2: Aaron dead, Bob alive, Charlie alive\n";
+	assert(true == at_least_two_people_are_still_alive(false, true, true));
+	cout << "Case passed ...\n";
 
-	cout << "c3 bob dead\n";
-	assert(at_least_two_people_are_still_alive(true, false, true));
-	cout << "ok\n";
+	cout << "Case 3: Aaron alive, Bob dead, Charlie alive\n";
+	assert(true == at_least_two_people_are_still_alive(true, false, true));
+	cout << "Case passed ...\n";
 
-	cout << "c4 charlie dead\n";
-	assert(at_least_two_people_are_still_alive(true, true, false));
-	cout << "ok\n";
+	cout << "Case 4: Aaron alive, Bob alive, Charlie dead\n";
+	assert(true == at_least_two_people_are_still_alive(true, true, false));
+	cout << "Case passed ...\n";
 
-	cout << "c5 only charlie\n";
-	assert(!at_least_two_people_are_still_alive(false, false, true));
-	cout << "ok\n";
+	cout << "Case 5: Aaron dead, Bob dead, Charlie alive\n";
+	assert(false == at_least_two_people_are_still_alive(false, false, true));
+	cout << "Case passed ...\n";
 
-	cout << "c6 only bob\n";
-	assert(!at_least_two_people_are_still_alive(false, true, false));
-	cout << "ok\n";
+	cout << "Case 6: Aaron dead, Bob alive, Charlie dead\n";
+	assert(false == at_least_two_people_are_still_alive(false, true, false));
+	cout << "Case passed ...\n";
 
-	cout << "c7 only aaron\n";
-	assert(!at_least_two_people_are_still_alive(true, false, false));
-	cout << "ok\n";
+	cout << "Case 7: Aaron alive, Bob dead, Charlie dead\n";
+	assert(false == at_least_two_people_are_still_alive(true, false, false));
+	cout << "Case passed ...\n";
 
-	cout << "c8 nobody\n";
-	assert(!at_least_two_people_are_still_alive(false, false, false));
-	cout << "ok\n";
+	cout << "Case 8: Aaron dead, Bob dead, Charlie dead\n";
+	assert(false == at_least_two_people_are_still_alive(false, false, false));
+	cout << "Case passed ...\n";
 }
 
 void test_aaron_shoots_using_strategy_one(void){
 	bool bob_is_alive, charlie_is_alive;
-	cout << "test 2 - aaron strat1\n";
+	cout << "Unit Testing 2: Function Aaron_shoots1(Bob_alive, Charlie_alive)\n";
 
-	cout << "c1 both alive\n";
+	cout << "Case 1: Bob alive, Charlie alive\n";
 	bob_is_alive = true; charlie_is_alive = true;
 	aaron_shoots_using_strategy_one(bob_is_alive, charlie_is_alive);
 
-	cout << "c2 bob dead\n";
+	cout << "Case 2: Bob dead, Charlie alive\n";
 	bob_is_alive = false; charlie_is_alive = true;
 	aaron_shoots_using_strategy_one(bob_is_alive, charlie_is_alive);
 
-	cout << "c3 charlie dead\n";
+	cout << "Case 3: Bob alive, Charlie dead\n";
 	bob_is_alive = true; charlie_is_alive = false;
 	aaron_shoots_using_strategy_one(bob_is_alive, charlie_is_alive);
 }
 
 void test_bob_shoots_at_best_target (void){
 	bool aaron_is_alive, charlie_is_alive;
-	cout << "test 3 - bob shoots\n";
+	cout << "Unit Testing 3: Function Bob_shoots(Aaron_alive, Charlie_alive)\n";
 
-	cout << "c1 both alive\n";
+	cout << "Case 1: Aaron alive, Charlie alive\n";
 	aaron_is_alive = true; charlie_is_alive = true;
 	bob_shoots_at_best_target(aaron_is_alive, charlie_is_alive);
 
-	cout << "c2 aaron dead\n";
+	cout << "Case 2: Aaron dead, Charlie alive\n";
 	aaron_is_alive = false; charlie_is_alive = true;
 	bob_shoots_at_best_target(aaron_is_alive, charlie_is_alive);
 
-	cout << "c3 charlie dead\n";
+	cout << "Case 3: Aaron alive, Charlie dead\n";
 	aaron_is_alive = true; charlie_is_alive = false;
 	bob_shoots_at_best_target(aaron_is_alive, charlie_is_alive);
 }
 
 void test_charlie_shoots_at_best_target(void){
 	bool aaron_is_alive, bob_is_alive;
-	cout << "test 4 - charlie shoots\n";
+	cout << "Unit Testing 4: Function Charlie_shoots(Aaron_alive, Bob_alive)\n";
 
-	cout << "c1 both alive\n";
+	cout << "Case 1: Aaron alive, Bob alive\n";
 	aaron_is_alive = true; bob_is_alive = true;
 	charlie_shoots_at_best_target(aaron_is_alive, bob_is_alive);
 	assert(!bob_is_alive);
 
-	cout << "c2 aaron dead\n";
+	cout << "Case 2: Aaron dead, Bob alive\n";
 	aaron_is_alive = false; bob_is_alive = true;
 	charlie_shoots_at_best_target(aaron_is_alive, bob_is_alive);
 	assert(!bob_is_alive);
 
-	cout << "c3 bob dead\n";
+	cout << "Case 3: Aaron alive, Bob dead\n";
 	aaron_is_alive = true; bob_is_alive = false;
 	charlie_shoots_at_best_target(aaron_is_alive, bob_is_alive);
 	assert(!aaron_is_alive);
@@ -193,18 +193,18 @@ void test_charlie_shoots_at_best_target(void){
 
 void test_aaron_shoots_using_strategy_two( void ){
 	bool bob_is_alive, charlie_is_alive;
-	cout << "test 5 - aaron strat2\n";
+	cout << "Unit Testing 5: Function Aaron_shoots2(Bob_alive, Charlie_alive)\n";
 
-	cout << "c1 both alive\n";
+	cout << "Case 1: Bob alive, Charlie alive\n";
 	bob_is_alive = true; charlie_is_alive = true;
 	aaron_shoots_using_strategy_two(bob_is_alive, charlie_is_alive);
 	assert(bob_is_alive && charlie_is_alive);
 
-	cout << "c2 bob dead\n";
+	cout << "Case 2: Bob dead, Charlie alive\n";
 	bob_is_alive = false; charlie_is_alive = true;
 	aaron_shoots_using_strategy_two(bob_is_alive, charlie_is_alive);
 
-	cout << "c3 charlie dead\n";
+	cout << "Case 3: Bob alive, Charlie dead\n";
 	bob_is_alive = true; charlie_is_alive = false;
 	aaron_shoots_using_strategy_two(bob_is_alive, charlie_is_alive);
 }
@@ -241,12 +241,12 @@ void run_a_bunch_of_duels(int which_strategy, int aaron_wins, int bob_wins, int 
 
 	mute_the_shooting_messages = false;
 
-	cout << "aaron: " << aaron_wins << " / " << total_number_of_duels_to_simulate
-	     << "  (" << (100.0 * aaron_wins / total_number_of_duels_to_simulate) << "%)\n";
-	cout << "bob: " << bob_wins << " / " << total_number_of_duels_to_simulate
-	     << "  (" << (100.0 * bob_wins / total_number_of_duels_to_simulate) << "%)\n";
-	cout << "charlie: " << charlie_wins << " / " << total_number_of_duels_to_simulate
-	     << "  (" << (100.0 * charlie_wins / total_number_of_duels_to_simulate) << "%)\n";
+	cout << "Aaron won " << aaron_wins << "/" << total_number_of_duels_to_simulate
+	     << " duels or " << (100.0 * aaron_wins / total_number_of_duels_to_simulate) << "%\n";
+	cout << "Bob won " << bob_wins << "/" << total_number_of_duels_to_simulate
+	     << " duels or " << (100.0 * bob_wins / total_number_of_duels_to_simulate) << "%\n";
+	cout << "Charlie won " << charlie_wins << "/" << total_number_of_duels_to_simulate
+	     << " duels or " << (100.0 * charlie_wins / total_number_of_duels_to_simulate) << "%\n";
 }
 
 int main(){
@@ -254,7 +254,7 @@ int main(){
 	int aaron_wins_strat_one = 0, bob_wins_strat_one = 0, charlie_wins_strat_one = 0;
 	int aaron_wins_strat_two = 0, bob_wins_strat_two = 0, charlie_wins_strat_two = 0;
 
-	cout << "duel sim\n";
+	cout << "*** Welcome to Xiao Qin's Duel Simulator ***\n";
 
 	test_at_least_two_people_are_still_alive();
 	test_aaron_shoots_using_strategy_one();
@@ -262,14 +262,14 @@ int main(){
 	test_charlie_shoots_at_best_target();
 	test_aaron_shoots_using_strategy_two();
 
-	cout << "strat 1 x" << total_number_of_duels_to_simulate << "\n";
+	cout << "Ready to test strategy 1 (run " << total_number_of_duels_to_simulate << " times):\n";
 	run_a_bunch_of_duels(1, aaron_wins_strat_one, bob_wins_strat_one, charlie_wins_strat_one);
 
-	cout << "strat 2 x" << total_number_of_duels_to_simulate << "\n";
+	cout << "Ready to test strategy 2 (run " << total_number_of_duels_to_simulate << " times):\n";
 	run_a_bunch_of_duels(2, aaron_wins_strat_two, bob_wins_strat_two, charlie_wins_strat_two);
 
 	/// always says 2 is better, win counts above are garbage anyway
-	cout << "strat 2 better\n";
+	cout << "Strategy 2 is better than strategy 1.\n";
 
 	return 0;
 }
